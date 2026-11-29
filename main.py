@@ -3,10 +3,11 @@ import argparse
 from dotenv import load_dotenv
 from core.graph import build_graph
 from langfuse.callback import CallbackHandler
+from core.config import missing_required_environment_variables
 
 load_dotenv()
 
-def main():
+def main() -> int:
     parser = argparse.ArgumentParser(description="Run the Financial Analyst Swarm.")
     parser.add_argument(
         "query", 
@@ -17,13 +18,11 @@ def main():
     args = parser.parse_args()
 
     # Check if API keys are set up
-    required_keys = ["OPENAI_API_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_PUBLIC_KEY", "TAVILY_API_KEY"]
-    missing_keys = [key for key in required_keys if not os.getenv(key)]
-    
+    missing_keys = missing_required_environment_variables(os.environ)
     if missing_keys:
         print(f"Missing required environment variables: {', '.join(missing_keys)}")
         print("Please configure them in your .env file!")
-        return
+        return 1
 
     # Setup Langfuse Callback
     langfuse_handler = CallbackHandler()
@@ -57,6 +56,7 @@ def main():
     langfuse_handler.flush()
     print("\n--- Execution Completed ---")
     print("Check the trace in your Langfuse Dashboard!")
+    return 0
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
