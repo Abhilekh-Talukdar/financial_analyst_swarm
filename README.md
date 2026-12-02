@@ -45,4 +45,6 @@ A Lead Analyst (Supervisor) receives a user query (e.g., "Analyze Apple's curren
    ```bash
    python main.py
    ```
+   The CLI exits with status 1 and lists missing required keys if any of `OPENAI_API_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_PUBLIC_KEY`, or `TAVILY_API_KEY` is unset or blank. A completed run exits with status 0.
+
    *Watch the terminal for progress, and check your Langfuse dashboard to view the trace waterfall!*
